@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solicitação de Documentos</title>
+
+<!-- Fonte Inter igual ao site Bolt -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #181b2e 0%, #252a48 100%);
+    color: #c5cee0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: #1e213a;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #383e71;
+  }
+  header h1 {
+    color: #7286d3;
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+
+  main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3rem 1rem;
+  }
+
+  form {
+    background: #1e213a;
+    padding: 2.5rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(114, 134, 211, 0.4);
+    max-width: 480px;
+    width: 100%;
+  }
+
+  form h2 {
+    color: #7286d3;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    font-size: 1.75rem;
+    text-align: center;
+  }
+
+  label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #a1a9d6;
+  }
+
+  select, input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #3e436a;
+    background: #252a48;
+    color: #c5cee0;
+    font-size: 1rem;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s ease;
+  }
+
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: #7286d3;
+    box-shadow: 0 0 6px #7286d3;
+    background: #2f335f;
+  }
+
+  textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  button {
+    width: 100%;
+    background: #7286d3;
+    color: #1e213a;
+    border: none;
+    font-weight: 600;
+    font-size: 1.15rem;
+    padding: 14px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background: #5f6ec6;
+  }
+
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #7286d3;
+    color: #1e213a;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(114, 134, 211, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 9999;
+  }
+  .toast.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .toast.error {
+    background: #e55353;
+    color: white;
+    box-shadow: 0 0 15px rgba(229, 83, 83, 0.8);
+  }
+
+  @media (max-width: 540px) {
+    form {
+      padding: 2rem;
+      margin: 0 0.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sistema de Solicitação</h1>
+</header>
+
+<main>
+  <form id="docForm" autocomplete="off" novalidate>
+    <h2>Solicitação de Documentos</h2>
+
+    <label for="documentType">Tipo de Documento Solicitado *</label>
+    <select id="documentType" name="documentType" required>
+      <option value="">Selecione</option>
+      <option>Contracheque</option>
+      <option>Comprovante de vínculo empregatício</option>
+      <option>Declaração de férias</option>
+      <option>Atestado de afastamento</option>
+      <option>Cópia de contrato de trabalho</option>
+      <option>Cópia de registro em carteira (digital)</option>
+      <option>Relatório de ponto</option>
+      <option>Certidão de tempo de serviço</option>
+      <option>Solicitação para outro setor</option>
+      <option>Outro</option>
+    </select>
+
+    <label for="fullName">Nome Completo do(a) Colaborador(a) *</label>
+    <input type="text" id="fullName" name="fullName" required placeholder="Ex: Maria da Silva" />
+
+    <label for="registration">Matrícula ou Registro Corporativo *</label>
+    <input type="text" id="registration" name="registration" required placeholder="Ex: 123456" />
+
+    <label for="department">Departamento / Setor *</label>
+    <input type="text" id="department" name="department" required placeholder="Ex: Recursos Humanos" />
+
+    <label for="cpf">CPF do Colaborador *</label>
+    <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00" />
+
+    <label for="phone">Telefone / WhatsApp *</label>
+    <input type="tel" id="phone" name="phone" required placeholder="(48) 99999-9999" />
+
+    <label for="deliveryMethod">Deseja receber o documento por: *</label>
+    <select id="deliveryMethod" name="deliveryMethod" required>
+      <option value="">Selecione</option>
+      <option>E-mail</option>
+      <option>WhatsApp</option>
+      <option>Retirada física no RH</option>
+    </select>
+
+    <label for="notes">Observações adicionais</label>
+    <textarea id="notes" name="notes" placeholder="Escreva aqui se tiver observações..."></textarea>
+
+    <button type="submit">Enviar Solicitação</button>
+  </form>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const form = document.getElementById('docForm');
+  const toast = document.getElementById('toast');
+
+  function showToast(message, isError = false) {
+    toast.textContent = message;
+    toast.className = 'toast' + (isError ? ' error' : '');
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 4000);
+  }
+
+  form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const formData = Object.fromEntries(new FormData(form));
+
+  try {
+   await fetch('/sendForm', {  // Rota no seu próprio servidor Glitch
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(formData)
+});
+
+
+    showToast('✅ Solicitação enviada com sucesso!', false);
+    form.reset();
+  } catch (error) {
+    showToast('❌ Erro ao enviar a solicitação. Verifique o console.', true);
+    console.error(error);
+  }
+});
+
+</script>
+
+</body>
+</html>
